@@ -1,0 +1,23 @@
+{
+  "PB030": "personal_ID",
+  "PB040": "cross_sectional_weight",
+  "PB140": "birthyear",
+  "PB150": "sex",
+  "PB190": "marital_status",
+  "PB205": "spouse_living_together",
+  "PE041": "education",
+  "PL032": "working_status",
+  "PL200": "years_paid_work",
+  "PY100G": "gross_pension_income",
+  "PL016": "worked_in_life",
+  "PY080G": "gross_income_private_pension",
+  "PY110G": "survivors_benefits",
+  "PW010": "life_satisfaction",
+  "PL089": "months_houserwork_childcare",
+  "PB230": "migration_father",
+  "PB240": "migration_mother",
+  "PD060": "capacity_leisure_expenses",
+  "PD020": "capacity_meat",
+  "PH010": "health_status",
+  "PH030": "limitations_health_problems"
+}
