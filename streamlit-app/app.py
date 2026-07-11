@@ -34,29 +34,60 @@ NO_TOOLBAR = {"displayModeBar": False}
 # ==========================================
 # 2. DATA INGESTION
 # ==========================================
+# Resolve the CSV relative to THIS file, not the working directory.
+# A bare pd.read_csv('clean_retirees_spain.csv') only works when the app happens
+# to be launched from the folder containing the CSV — which breaks on deployment.
+from pathlib import Path
+
+APP_DIR = Path(__file__).resolve().parent
+DATA_FILENAME = "clean_retirees_spain.csv"
+
+# Look next to app.py first, then a couple of common project layouts.
+CANDIDATE_PATHS = [
+    APP_DIR / DATA_FILENAME,                    # same folder as app.py
+    APP_DIR / "streamlit-app" / DATA_FILENAME,  # app at root, data in subfolder
+    APP_DIR.parent / DATA_FILENAME,             # app in subfolder, data at root
+    APP_DIR / "data" / DATA_FILENAME,           # data/ subfolder
+    Path.cwd() / DATA_FILENAME,                 # working directory (last resort)
+]
+
+def _find_data_file():
+    for p in CANDIDATE_PATHS:
+        if p.exists():
+            return p
+    return None
+
 @st.cache_data
-def load_data():
-    # Update this path to wherever you saved your clean Day 1 dataset
-    df = pd.read_csv('clean_retirees_spain.csv')
-    
+def load_data(csv_path: str):
+    df = pd.read_csv(csv_path)
+
     # Ensure Sex column is standardized for color mapping
     if 'sex' in df.columns:
         df['sex'] = df['sex'].astype(str).str.capitalize()
-    
+
     # Pre-calculate childcare brackets for the visualizations
     if 'months_houserwork_childcare' in df.columns:
         bins = [-1, 0, 6, 12]
         labels = ['0 Months', '1-6 Months', '7-12 Months']
         df['childcare_bracket'] = pd.cut(df['months_houserwork_childcare'], bins=bins, labels=labels)
-        
+
     return df
 
 # Load the data
-try:
-    df = load_data()
-except FileNotFoundError:
-    st.error("⚠️ Data file not found. Please ensure 'clean_retirees_spain.csv' is in the directory.")
+_data_path = _find_data_file()
+if _data_path is None:
+    st.error(f"⚠️ Could not find '{DATA_FILENAME}'.")
+    st.caption("Looked in these locations:")
+    for p in CANDIDATE_PATHS:
+        st.caption(f"• {p}")
+    st.info(
+        f"Fix: place `{DATA_FILENAME}` in the same folder as `app.py` "
+        f"(`{APP_DIR}`) and make sure it is committed to the repository "
+        "(check that .gitignore is not excluding *.csv)."
+    )
     st.stop()
+
+df = load_data(str(_data_path))
 
 # ==========================================
 # 3. APP HEADER
