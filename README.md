@@ -155,8 +155,8 @@ A three-tab Streamlit dashboard:
 ---
 
 ## 🎤 Presentation & Demo
-* **Live Application:** [Insert Streamlit Share link here]
-* **Presentation Deck:** [(https://docs.google.com/presentation/d/1bahE40dfsVD5LnWryiL-LriVq5InOdUfjYqoLPVpjic/edit?slide=id.p1#slide=id.p1)]
+* **Live Application:** (https://helenakrenzlin-spains-gender-gap-analys-streamlit-appapp-hogqbu.streamlit.app/)
+* **Presentation Deck:** (https://docs.google.com/presentation/d/1bahE40dfsVD5LnWryiL-LriVq5InOdUfjYqoLPVpjic/edit?slide=id.p1#slide=id.p1)
 
 ---
 
